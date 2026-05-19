@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tokenwatch"
+version = "1.0.0"
+description = "LLM token usage tracker, cost monitor, and AI optimization advisor — live Rich dashboard, async call wrapping, JSONL store"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "iamgeetarted", email = "marktimothydorsey@gmail.com" }]
+keywords = [
+    "llm", "tokens", "cost", "anthropic", "openai", "usage", "monitoring",
+    "cli", "rich", "dashboard", "async", "developer-tools",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Utilities",
+    "Topic :: Software Development :: Libraries",
+]
+dependencies = [
+    "rich>=13.0",
+]
+
+[project.optional-dependencies]
+ai = ["anthropic>=0.20"]
+dev = ["pytest>=8.0", "pytest-cov"]
+
+[project.scripts]
+tokenwatch = "tokenwatch.cli:entry_point"
+
+[project.urls]
+Homepage = "https://github.com/iamgeetarted/tokenwatch"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["tokenwatch*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
